@@ -4,7 +4,7 @@
 
 These functions wont trigger immediately, they depend on the result of other functions to execute or not.
 
-### `do_run` - Bash line that will be called depending on [[lazy run checks|lazy-run-checks]].
+### `do_run` - Bash line that will be called depending on [[lazy run checks|#lazy-run-checks]].
 
     do_run "brew install httpie"
      unless_on_path "http"
