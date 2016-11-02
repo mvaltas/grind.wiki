@@ -1,1 +1,1 @@
-Start by reading the [[Grind Definition Core API|grind-def-core-api]]
+Start by reading the [[Grind Definition API|grind-definition-api]]
