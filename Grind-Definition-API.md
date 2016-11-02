@@ -1,10 +1,14 @@
 # Core
 
 ## Lazy run
-`do_run` 
+
+### `do_run` - Bash line that will be called depending on `lazy run checks`.
+
+    do_run "brew install httpie"
+     unless_on_path "http"
 
 ## Eager run
-`run`
+* `run` - Bash line that will be called immediately.
 
 ## Lazy run checks
 `unless`
