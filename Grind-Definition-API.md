@@ -1,23 +1,55 @@
 # Core
 
-## Lazy run
+The **Core** API defines functions for bare bash and command executions.
 
-These functions wont trigger immediately, they depend on the result of other functions to execute or not.
+## Run
 
-### `do_run` - Bash line that will be called depending on [[lazy run checks|grind-definition-api#lazy-run-checks]].
+These functions define commands that should be run, any argument will be called through `eval`.
+
+### `do_run`
+Bash line that will be called depending on [[run checks|grind-definition-api#run-checks]].
 
     do_run "brew install httpie"
      unless_on_path "http"
 
-## Eager run
-* `run` - Bash line that will be called immediately.
+### `run`
+Bash line that will be called immediately.
 
-## Lazy run checks
-`unless`
-`unless_file`
-`unless_dir`
-`unless_on_path`
-`if_`
+    run "launctl stop com.some.service"
+
+## Run checks
+
+Run checks will execute and if they return true `do_run` will be executed, if not it will be skipped.
+
+### `unless`
+Bash line that will return true if the command given fails.
+
+    do_run "brew install jq"
+       unless "[[ -f /usr/local/bin/jq ]]"
+
+### `unless_file`
+Same as `unless "[[ -f ARG ]]"` where ARG is the argument given to the function.
+
+    do_run "brew install jq"
+      unless_file "/usr/local/bin/jq"
+
+### `unless_dir`
+Same as `unless "[[ -d ARG ]]"` where ARG is the argument given to the function.
+
+    do_run "mkdir ${HOME}/Projects"
+      unless_dir "${HOME}/Projects"
+
+### `unless_on_path`
+Same as `unless "type ARG &> /dev/null"` where ARG is the argument given to the function.
+
+    do_run "echo 'export PATH=${PATH}:${HOME}/Projects/grind' >> ${HOME}/.bash_profile"
+      unless_on_path "grind"
+
+### `if_`
+`if_` is the opposite of `unless`, it will return true if the command given returns passes.
+
 
 ## Control
-`stop_on_fail`
+
+### `stop_on_fail`
+It will stop the whole execution if the last command ran failed.
