@@ -45,9 +45,14 @@ Same as `unless "type ARG &> /dev/null"` where ARG is the argument given to the 
     do_run "echo 'export PATH=${PATH}:${HOME}/Projects/grind' >> ${HOME}/.bash_profile"
       unless_on_path "grind"
 
+### `unless_link`
+Same as `unless "[[ -L ARG ]]"` where ARG is the argument given to the function.
+
+    do_run "ln -s /this/file /to/symbolic/link"
+      unless_link "/to/symbolic/link"
+
 ### `if_`
 `if_` is the opposite of `unless`, it will return true if the command given returns passes.
-
 
 ## Control
 
