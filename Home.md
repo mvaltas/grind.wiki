@@ -1,4 +1,4 @@
-Start by reading the [[Grind Definition API|grind-definition-api]]
+Start by reading the [[Core Definition API|core-definition-api]]
 
 ## Other API shortcuts
 
