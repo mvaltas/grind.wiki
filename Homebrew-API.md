@@ -17,7 +17,7 @@ Installs a homebrew package if is not already installed.
 
 ```bash
 use "brew"
-brew "vim"
+brew_pkg "vim"
 ```
 
 This is equivalent of writing:
