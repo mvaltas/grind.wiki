@@ -7,7 +7,7 @@ The **Core** API defines functions for bare bash and command executions.
 These functions define commands that should be run, any argument will be called through `eval`.
 
 ### `do_run`
-Bash line that will be called depending on [[run checks|grind-definition-api#run-checks]].
+Bash line that will be called depending on [[run checks|core-definition-api#run-checks]].
 
     do_run "brew install httpie"
      unless_on_path "http"
