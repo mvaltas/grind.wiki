@@ -1,4 +1,4 @@
-# Core
+# Core API
 
 The **Core** API defines functions for bare bash and command executions.
 
