@@ -9,13 +9,17 @@ These functions define commands that should be run, any argument will be called 
 ### `do_run`
 Bash line that will be called depending on [[run checks|core-definition-api#run-checks]].
 
-    do_run "brew install httpie"
-     unless_on_path "http"
+```bash
+do_run "brew install httpie"
+  unless_on_path "http"
+```
 
 ### `run`
 Bash line that will be called immediately.
 
-    run "launctl stop com.some.service"
+```bash
+run "launctl stop com.some.service"
+```
 
 ## Run checks
 
@@ -24,32 +28,42 @@ Run checks will execute and if they return true `do_run` will be executed, if no
 ### `unless`
 Bash line that will return true if the command given fails.
 
-    do_run "brew install jq"
-       unless "[[ -f /usr/local/bin/jq ]]"
+```bash
+do_run "brew install jq"
+  unless "[[ -f /usr/local/bin/jq ]]"
+```
 
 ### `unless_file`
 Same as `unless "[[ -f ARG ]]"` where ARG is the argument given to the function.
 
-    do_run "brew install jq"
-      unless_file "/usr/local/bin/jq"
+```bash
+do_run "brew install jq"
+  unless_file "/usr/local/bin/jq"
+```
 
 ### `unless_dir`
 Same as `unless "[[ -d ARG ]]"` where ARG is the argument given to the function.
 
-    do_run "mkdir ${HOME}/Projects"
-      unless_dir "${HOME}/Projects"
+```bash
+do_run "mkdir ${HOME}/Projects"
+  unless_dir "${HOME}/Projects"
+```
 
 ### `unless_on_path`
 Same as `unless "type ARG &> /dev/null"` where ARG is the argument given to the function.
 
-    do_run "echo 'export PATH=${PATH}:${HOME}/Projects/grind' >> ${HOME}/.bash_profile"
-      unless_on_path "grind"
+```bash
+do_run "echo 'export PATH=${PATH}:${HOME}/Projects/grind' >> ${HOME}/.bash_profile"
+  unless_on_path "grind"
+```
 
 ### `unless_link`
 Same as `unless "[[ -L ARG ]]"` where ARG is the argument given to the function.
 
-    do_run "ln -s /this/file /to/symbolic/link"
-      unless_link "/to/symbolic/link"
+```bash
+do_run "ln -s /this/file /to/symbolic/link"
+  unless_link "/to/symbolic/link"
+```
 
 ### `if_`
 `if_` is the opposite of `unless`, it will return true if the command given returns passes.
