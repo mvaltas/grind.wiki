@@ -1,14 +1,9 @@
 ## Turning on debugging messages
 
-To enable debug messages in `grind` you need to define the `GRIND_DEBUG` variable. 
-
-```bash
-GRIND_DEBUG=true grind update run
-```
-
-This will produce messages with the prefix `debug:` in magenta. Example:
+To enable debug messages in `grind` you need to define the `GRIND_DEBUG` variable. This will produce messages with the prefix `debug:` in magenta. Example:
 
 ```
+$ GRIND_DEBUG=true grind update run
 debug: check if grind is on PATH
 debug: user configurations from: /Users/mvaltas/Projects/grind/conf/grind.conf
 debug: got argument 'update'
@@ -42,13 +37,29 @@ debug: exit didn't match ^[^0]$: SKIP
 
 You can inspect which configurations values `grind` will use.
 
-`grind conf show`
-
 ```
+$ grind conf show
 grind configurations:
 MY_GRIND_DEF_DIR=/Users/mvaltas/Projects/grind-defs
 GRIND_CONF_DIR=/Users/mvaltas/Projects/grind/conf
 GRIND_CONF_FILE=/Users/mvaltas/Projects/grind/conf/grind.conf
 GRIND_DEF_DIR=/Users/mvaltas/Projects/grind-defs
 GRIND_MACHINE_NAME=mvaltas
+```
+
+## Listing libraries (APIs) available
+
+```
+$ grind -l
+
+Libraries available ('grind LIBRARY' for more information):
+
+  _appdmg:              Library for appdmg app installation from a URI
+  _brew:                Library for homebrew definitions
+  _core:                Library for run and run checks
+  _core-dryrun:         Library for dry-run mode
+  _core-force:          Library for forced execution mode
+  _environment:         Environment setttings
+  _macos-defaults:              Library handling macOS defaults configuration values
+  _secret-keys:         Key/Secret handling functions
 ```
