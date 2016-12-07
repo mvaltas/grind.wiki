@@ -1,5 +1,3 @@
-# Homebrew API
-
 The `brew` API is a set of shortcuts for interacting with `homebrew`
 
 ## Usage
