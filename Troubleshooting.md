@@ -37,3 +37,18 @@ debug: __last_exit_code: 0
 debug: exit didn't match ^[^0]$: SKIP
 [SKIP]
 ```
+
+## Show current configuration
+
+You can inspect which configurations values `grind` will use.
+
+`grind conf show`
+
+```
+grind configurations:
+MY_GRIND_DEF_DIR=/Users/mvaltas/Projects/grind-defs
+GRIND_CONF_DIR=/Users/mvaltas/Projects/grind/conf
+GRIND_CONF_FILE=/Users/mvaltas/Projects/grind/conf/grind.conf
+GRIND_DEF_DIR=/Users/mvaltas/Projects/grind-defs
+GRIND_MACHINE_NAME=mvaltas
+```
