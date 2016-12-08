@@ -9,7 +9,7 @@ Start by reading the [[Core Definition API|core-definition-api]]
 ## Command-line interface
 
 * [[Grind CLI|grind-cli]]
-* [[Grind run modes|grind-run-modes]]
+* [[Grind run modes|grind-run-modes]] - Description of *force* and *dry-run* modes
 
 ## Developer Docs
 
