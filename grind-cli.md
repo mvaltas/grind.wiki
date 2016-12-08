@@ -1,0 +1,97 @@
+## Bootstrap
+
+Setup minimal configuration for `grind`. Loads from `GRIND_DEFS_DIR/bootstrap/OSTYPE`, where `OSTYPE` is the type of operational system, example: `macos`
+
+### `grind bootstrap run`
+
+Invoke the bootstrap for `OSTYPE`
+
+## Conf
+
+Current configuration for `grind`.
+
+### `grind conf show`
+
+Inspect which configurations values `grind` will use.
+
+```
+$ grind conf show
+grind configurations:
+MY_GRIND_DEF_DIR=/Users/mvaltas/Projects/grind-defs
+GRIND_CONF_DIR=/Users/mvaltas/Projects/grind/conf
+GRIND_CONF_FILE=/Users/mvaltas/Projects/grind/conf/grind.conf
+GRIND_DEF_DIR=/Users/mvaltas/Projects/grind-defs
+GRIND_MACHINE_NAME=mvaltas
+```
+
+## Defs
+
+Inspect definitions in `GRIND_DEF_DIR`
+
+### `grind defs list`
+
+List all definitions in `GRIND_DEF_DIR` directory.
+
+```
+$ grind defs list
+>>>bootstrap/macos<<<
+>>>global/java<<<
+>>>global/mas<<<
+>>>global/maths<<<
+>>>global/osx_preferences<<<
+>>>global/ruby<<<
+>>>global/shell<<<
+>>>global/utilities<<<
+>>>global/vim<<<
+>>>machines/mvaltas/tomcat<<<
+>>>machines/mvaltas/vagrant<<<
+```
+
+### `grind defs show DEF`
+
+Shows the content of a definiton.
+
+```
+$ grind defs show singles/test
+# vim: ft=sh
+
+use "appdmg"
+
+appdmg "Transmission" "https://github.com/transmission/transmission-releases/raw/master/Transmission-2.92.dmg"
+```
+
+## Run
+
+Execute a single definition.
+
+### `grind run [--dry|-d|--force|-f]  DEF`
+
+Where `DEF` is definition, example `global/utilities`. `--dry|-d` will enable the *dry-run* mode and `--force|-f` will enable the *force* mode.
+
+```
+$ grind run singles/tomcat
+>>>singles/tomcat<<<
+do_run: brew install homebrew/versions/tomcat7
+        unless: brew list --versions tomcat7 &> /dev/null
+[SKIP]
+```
+
+## Update
+
+Run the update mode, which is to run all definitions for the current machine.
+
+### `grind update run`
+
+Runs all definitions for the current machine.
+
+### `grind update dry`
+
+Runs all definitions for the current machine in *dry-run* mode.
+
+### `grind update force`
+
+Runs all definitions for the current machine in *force* mode.
+
+### `grind update list`
+
+List all definitions for the current machine.
