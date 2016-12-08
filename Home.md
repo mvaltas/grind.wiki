@@ -9,6 +9,7 @@ Start by reading the [[Core Definition API|core-definition-api]]
 ## Command-line interface
 
 * [[Grind CLI|grind-cli]]
+* [[Grind run modes|grind-run-modes]]
 
 ## Developer Docs
 
