@@ -60,6 +60,16 @@ use "appdmg"
 appdmg "Transmission" "https://github.com/transmission/transmission-releases/raw/master/Transmission-2.92.dmg"
 ```
 
+### `grind defs update`
+
+Will run `git pull --ff-only` inside an external definitions directory. It is a shortcut to update your definitions when you store it outside of `grind's` directory.
+
+```
+$ grind defs update
+Updating /Users/mvaltas/Projects/grind-defs...
+Already up-to-date.
+```
+
 ## Run
 
 Execute a single definition.
