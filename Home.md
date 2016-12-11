@@ -13,4 +13,7 @@ Start by reading the [[Core Definition API|core-definition-api]]
 
 ## Developer Docs
 
+* [[Contributing|contributing]]
+* [[Grind Design Guidelines|grind-design-guidelines]]
+* [[Grind Technical Details|grind-technical-details]]
 * [[Troubleshooting|troubleshooting]]
