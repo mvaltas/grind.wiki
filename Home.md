@@ -9,11 +9,11 @@ Start by reading the [[Core Definition API|core-definition-api]]
 ## Command-line interface
 
 * [[Grind CLI|grind-cli]]
-* [[Grind run modes|grind-run-modes]] - Description of *force* and *dry-run* modes
+* [[Run modes|run-modes]] - Description of *force* and *dry-run* modes
 
 ## Developer Docs
 
 * [[Contributing|contributing]]
-* [[Grind Design Guidelines|grind-design-guidelines]]
-* [[Grind Technical Details|grind-technical-details]]
+* [[Design Guidelines|design-guidelines]]
+* [[Technical Details|technical-details]]
 * [[Troubleshooting|troubleshooting]]
