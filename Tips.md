@@ -5,7 +5,7 @@ Since all calls inside definitions are actually *bash* function calls it is poss
 
 ```bash
 # IntelliJ installation based on version
-INTELLIJ_VERSION="2016.3"
+INTELLIJ_VERSION="2016.2.5"
 
 function intellij_check() {
   unless_dir "/Applications/IntelliJ IDEA.app"
@@ -20,15 +20,15 @@ appdmg_custom "https://download.jetbrains.com/idea/ideaIU-${INTELLIJ_VERSION}.dm
   unless "intellij_check"
 ```
 
-Upgrading from `2016.2.5` to `2016.3` will result in:
+Upgrading from `2016.2.4` to `2016.2.5` will result in:
 
 ```
-do_run: _appdmg_process 'https://download.jetbrains.com/idea/ideaIU-2016.3.dmg'
+do_run: _appdmg_process 'https://download.jetbrains.com/idea/ideaIU-2016.2.5.dmg'
 	unless: intellij_check
 	unless_dir: /Applications/IntelliJ IDEA.app
 	unless: [[ -d "/Applications/IntelliJ IDEA.app" ]]
 [SKIP]
-	unless: [[ 2016.2.5 == 2016.3 ]]
+	unless: [[ 2016.2.4 == 2016.2.5 ]]
 [RUN]
 [SKIP]
 ```
