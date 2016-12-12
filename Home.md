@@ -17,3 +17,7 @@ Start by reading the [[Core Definition API|core-definition-api]]
 * [[Design Guidelines|design-guidelines]]
 * [[Technical Details|technical-details]]
 * [[Troubleshooting|troubleshooting]]
+
+## Other
+
+* [[Tips|tips]] - Tips for effective use of `grind`
