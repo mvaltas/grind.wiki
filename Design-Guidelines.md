@@ -40,3 +40,23 @@ WARN: already ran: true
 [SKIP]
 ```
 
+### Force will override idempotency
+
+Using *force* mode will make `grind` ignore the idempotency model, with the same definition as above issuing `--force` will result in:
+
+```
+$ grind run -f singles/test
+force execution mode enabled
+>>>singles/test<<<
+do_run: true
+	unless: false
+[FORCE]
+[RUN]
+do_run: false
+	unless: true
+WARN: already ran: true
+[FORCE]
+WARN: already ran: false
+[RUN]
+```
+
