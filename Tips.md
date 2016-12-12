@@ -51,3 +51,16 @@ machines/desktop/mydefinition@ -> ../../singles/mydefinition
 ```
 
 Using symbolic links you can reuse definitions without having to copying them over to all directories needed.
+
+## Definitions dependencies
+
+Although it is not recommended for one definition depend on another, since complexity can raise quite rapidly. It is possible to "include" a definition into another using `run_def`. Let's say `singles/test` depends on `singles/test2`, so in `singles/test` we write:
+
+```
+run_def "singles/test2"
+
+do_run "some cmd"
+ unless "some check"
+```
+
+When `grind` is about to run this definition it will first run `singles/test2` and then proceed to run this definition, which gives you a mechanism to define dependencies and maybe reuse. Keep in mind that this also allows for **circular dependencies** to be defined and `grind` won't prevent that, it will loop forever. Use it carefully. 
