@@ -68,5 +68,9 @@ do_run "ln -s /this/file /to/symbolic/link"
 
 ## Control
 
+### `run_def DEF`
+
+References another definition to run. The rules for *force*, *dry-run* and *idempotency* still apply. If two different definitions let's say `A` and `B` refer to a definition `C`. `C` will execute its commands only once. This should be used carefully as a circular dependency won't be caught by `grind` and will loop forever.
+
 ### `stop_on_fail`
 It will stop the whole execution if the last command ran failed.
