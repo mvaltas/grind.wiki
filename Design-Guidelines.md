@@ -16,7 +16,7 @@ This said, there's nothing wrong on having definitions tailored to a known set o
 
 ## Idempotency
 
-There's a simple model of idempotency in `grind`. `grind` keeps a list of all commands ran and refuses to run the same command twice so that we prevent possible problems and/or redundant definitions. The model applies equally for run and checks, do `do_run 'true'` and `unless 'true'` are equivalent. A definition like:
+There's a simple model of idempotency in `grind`. `grind` keeps a list of all commands ran and refuses to run the same command twice so that we prevent possible problems and/or redundant definitions. The model applies equally for run and checks, so `do_run 'true'` and `unless 'true'` are equivalent. A definition like:
 
 ```bash
 do_run 'true'
