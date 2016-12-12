@@ -20,4 +20,4 @@ Start by reading the [[Core Definition API|core-definition-api]]
 
 ## Other
 
-* [[Tips|tips]] - Tips for effective use of `grind`
+* [[Tips|tips]] - Tips for advanced use of `grind`
