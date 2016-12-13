@@ -155,11 +155,13 @@ This function should be used, extensively, for providing debug messages, its out
 
 These are the colors available for different kinds of outputs from `grind`. Note, these do not add a linebreak after the output so you should to yourself, like `in_cyan "This is a message\n"`.
 
-* function in_red()     { _color 1 "${1}"; } # use for failures
-* function in_green()   { _color 2 "${1}"; } # use for successes
-* function in_yellow()  { _color 3 "${1}"; } # use for warnings / attention
-* function in_magenta() { _color 5 "${1}"; } # use for debug messages
-* function in_cyan()    { _color 6 "${1}"; } # use for main actions / progress
+```bash
+function in_red()     { _color 1 "${1}"; } # use for failures
+function in_green()   { _color 2 "${1}"; } # use for successes
+function in_yellow()  { _color 3 "${1}"; } # use for warnings / attention
+function in_magenta() { _color 5 "${1}"; } # use for debug messages
+function in_cyan()    { _color 6 "${1}"; } # use for main actions / progress
+```
 
 ### `error`
 
