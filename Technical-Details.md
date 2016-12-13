@@ -126,3 +126,49 @@ hello NAME     Will say 'Hello, NAME!' if NAME is omitted
 ```
 
 This is all you need for creating `SUBCMD`s in general.
+
+## `grind`s core
+
+These are internal details of `grind` as a general CLI, some global variables and functions available for any `SUBCMD`.
+
+### `${MAIN_COMMAND}`
+
+This is the name of script itself, for `grind` is just "grind", renaming the file will cause this to change and any reference to it too. 
+
+### `${ROOT_DIR}`
+
+Is defined as the directory where the `grind` script is, for example, if `/home/myuser/grind` is the path to `grind` then `/home/myuser` is `${ROOT_DIR}`.
+
+### `${PROJECTS_DIR}`
+
+Is the directory above `grind`s root, in the example above `${PROJECTS_DIR}` will be `/home`.
+
+### `${SUBCOMMANDS_DIR}`
+
+Points to the `grind.d` directory.
+
+### `log`
+
+This function should be used, extensively, for providing debug messages, its output will be visible if `GRIND_DEBUG=true` is defined. `SUBCMD` should use it to notify details of execution and messages for troubleshooting.
+
+### `in_cyan` and other colors
+
+These are the colors available for different kinds of outputs from `grind`. Note, these do not add a linebreak after the output so you should to yourself, like `in_cyan "This is a message\n"`.
+
+* function in_red()     { _color 1 "${1}"; } # use for failures
+* function in_green()   { _color 2 "${1}"; } # use for successes
+* function in_yellow()  { _color 3 "${1}"; } # use for warnings / attention
+* function in_magenta() { _color 5 "${1}"; } # use for debug messages
+* function in_cyan()    { _color 6 "${1}"; } # use for main actions / progress
+
+### `error`
+
+This is a shortcut for stopping the execution on errors, it will print "ERROR: MSG" where `MSG` is the argument given to the function and then it will `exit 1`. 
+
+### `warn`
+
+Will print in yellow `WARN: MSG` where `MSG` is the argument given to the function.
+
+### `use`
+
+### `_environment`
