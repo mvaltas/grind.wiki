@@ -173,4 +173,14 @@ Will print in yellow `WARN: MSG` where `MSG` is the argument given to the functi
 
 ### `use`
 
+It's the prefered way to load a library. It will `source` the file prefixing with `_` from the `SUBCOMMANDS_DIR` and log.
+
+```bash
+use "somelibrary"
+```
+
+Will cause `grind` to `source grind.d/_somelibrary` 
+
 ### `_environment`
+
+This is a "special" library that `grind` will load by default if the library exists. It aims to provide some more functions and global variables for all execution environment and to avoid defining everything inside the `grind` script itself.
