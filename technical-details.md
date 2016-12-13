@@ -44,4 +44,20 @@ The way `source` works in bash it actually trigger the execution of the script l
   . "${SUBCOMMANDS_DIR}/${SUBCOMMAND}" ${ACTION}
 ```
 
-A `SUBCMD` is loaded and given the optional action as a parameter. Inside the `SUBCMD` we handle the `ACTION` with a `case` statement. 
+A `SUBCMD` is loaded and given the optional action as a parameter. Inside the `SUBCMD` we handle the `ACTION` with a `case` statement. In fact anything after the `SUBCMD` is passed as an `ACTION`, like: `grind defs show defs/test` will call `defs` and `$1` will be `show` and `$2` will be `defs/test`.
+
+Using a `case` statement with `*` clause will cause the `SUBCMD` to be available for immediate execution. Note in `grind run defs/test` that `defs/test` is not an `ACTION` but a parameter for `run`, in this case `run` has no `ACTION` only parameters. In contrast,  `grind update run` we have `SUBCMD` is `update` and `ACTION` is `run`.
+
+The choices around `ACTIONS` and `SUBCMD` are made to provide what is thought to be "intuitive" or "practical" for a CLI. This structure is flexible but has it's limitations, like a `FLAG` can't be present before a `SUBCMD` doing so will cause `grind` to search for the `FLAG` as it was a `SUBCMD`, example:
+
+```
+$ GRIND_DEBUG=true grind --force run
+debug: check if grind is on PATH
+debug: user configurations from: /Users/mvaltas/Projects/grind/conf/grind.conf
+debug: got argument '--force'
+debug: arguments '--force run'
+debug: checking if '/Users/mvaltas/Projects/grind/grind.d/--force' exists
+'--force' not found
+```
+
+The upside is that `FLAGS` are isolated between `grind`, `SUBCMD` and `ACTION` allowing the same flag be used in different contexts.
