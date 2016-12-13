@@ -44,4 +44,4 @@ The way `source` works in bash it actually trigger the execution of the script l
   . "${SUBCOMMANDS_DIR}/${SUBCOMMAND}" ${ACTION}
 ```
 
-So a `SUBCMD` is loaded and given the optional action as a parameter. Inside the `SUBCMD` we handle the `ACTION` with a `case` statement. 
+A `SUBCMD` is loaded and given the optional action as a parameter. Inside the `SUBCMD` we handle the `ACTION` with a `case` statement. 
