@@ -1,3 +1,5 @@
+`grind` script is a `devcli` CLI (https://github.com/mavcunha/devcli/wiki)
+
 `grind` itself is quite simple it has knowledge on how to load and execute commands, show documentations and some general purpose functions. It is more important to understand some conventions around the subcommands definitions than actually understand the `grind` script itself.
 
 ## Command Line Interface (CLI)
