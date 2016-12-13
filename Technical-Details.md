@@ -1,4 +1,6 @@
-## CLI style
+`grind` itself is quite simple it has knowledge on how to load and execute commands, show documentations and some general purpose functions. It is more important to understand some conventions around the subcommands definitions than actually understand the `grind` script itself.
+
+## Command Line Interface (CLI)
 
 `grind` uses a model similar to some other tools like `brew`, `vagrant` and etc. 
 
@@ -61,3 +63,66 @@ debug: checking if '/Users/mvaltas/Projects/grind/grind.d/--force' exists
 ```
 
 The upside is that `FLAGS` are isolated between `grind`, `SUBCMD` and `ACTION` allowing the same flag be used in different contexts.
+
+## A short `SUBCMD`
+
+A `SUBCMD` has to provide at least two things, its documentation and some behavior. The convention for the documentation uses two bash variables `SUBCOMMAND_DESC` and `SUBCOMMAND_HELP`. Here's a hello world `SUBCMD`:
+
+```bash
+SUBCOMMAND_DESC="Hello World"
+SUBCOMMAND_HELP=$(cat <<EOH
+Usage ${MAIN_COMMAND} ${SUBCOMMAND}
+
+hello NAME     Will say 'Hello, NAME!' if NAME is omitted
+               'Hello World!' will be printed on screen.
+EOH
+)
+
+case ${1} in
+  hello)
+    name=${2:-World}
+    echo "Hello ${name}!"
+  ;;
+esac
+```
+
+Saving this file in `grind.d/greet` will instantly make the `SUBCMD` available, like:
+
+```
+$ grind
+
+Subcommands available ('grind SUBCOMMAND' for usage):
+
+  bootstrap:		Bootstrap machine
+  conf:			Grind's configuration
+  defs:			Inspect definitions
+  greet:		Hello World
+  run:			Run an arbitrary definition
+  update:		Update machine commands
+```
+
+And we can invoke as:
+
+```
+# without a name parameter
+$ grind greet hello
+Hello World!
+# with a name parameter
+$ grind greet hello Marco
+Hello Marco!
+```
+
+As you probably guessed `SUBCOMMAND_DESC` is used by `grind` to output a short description of the `SUBCMD` and `SUBCOMMAND_HELP` is a more detailed help, in our example:
+
+```
+$ grind greet
+
+Showing 'grind greet' available actions
+
+Usage grind greet
+
+hello NAME     Will say 'Hello, NAME!' if NAME is omitted
+               'Hello World!' will be printed on screen.
+```
+
+This is all you need for creating `SUBCMD`s in general.
