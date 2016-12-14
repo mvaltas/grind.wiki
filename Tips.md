@@ -64,3 +64,23 @@ do_run "some cmd"
 ```
 
 When `grind` is about to run this definition it will first run `singles/test2` and then proceed to run this definition, which gives you a mechanism to define dependencies and maybe reuse. Keep in mind that this also allows for **circular dependencies** to be defined and `grind` won't prevent that, it will loop forever. Use it carefully. 
+
+## Admin privileges on macOS
+
+Some commands may require administrative privileges to run, a safe way to do this on **macOS** is to 
+prompt for the *admin* password using macOS own mechanism. Here's an example:
+
+```bash
+HOMEBREW_BASH="/usr/local/bin/bash"
+
+function _as_admin_run() {
+  local cmd="${1}"
+  in_yellow "Requiring admin privileges\n"
+  osascript -e "do shell script \"${cmd}\"  with administrator privileges "
+}
+
+do_run "_as_admin_run 'echo ${HOMEBREW_BASH} >> /etc/shells'"
+ unless "grep -q '${HOMEBREW_BASH}' /etc/shells"
+```
+
+This definition adds a new line to `/etc/shells` which is protected from default users. The function will prompt the user for *admin* privileges and then execute the shell command to add a new line into `/etc/shells`.
