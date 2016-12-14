@@ -83,4 +83,4 @@ do_run "_as_admin_run 'echo ${HOMEBREW_BASH} >> /etc/shells'"
  unless "grep -q '${HOMEBREW_BASH}' /etc/shells"
 ```
 
-This definition adds a new line to `/etc/shells` which is protected from default users. The function will prompt the user for *admin* privileges and then execute the shell command to add a new line into `/etc/shells`.
+This definition adds a new line to `/etc/shells` if it is not there, `/etc/shells` is protected from default user changes. The function will prompt the user for *admin* privileges and then execute the shell command to add a new line into `/etc/shells`.
