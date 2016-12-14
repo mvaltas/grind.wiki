@@ -70,6 +70,17 @@ Updating /Users/mvaltas/Projects/grind-defs...
 Already up-to-date.
 ```
 
+### `grind defs find TERM`
+
+When the number of definitions grow it starts to get hard to find where a command was defined. `grind defs find` will search for TERM in all definitions listing the occurrences and where they were found. TERM can also be a regular expression for more advanced searching. Example:
+
+```
+$ grind defs find UserShell
+Searching for 'UserShell' in definitions directory: /Users/myuser/grind-defs
+global/shell:do_run "dscl . -create ${HOME} UserShell ${HOMEBREW_BASH}"
+global/shell: unless "dscl . -read ${HOME} UserShell | grep -q '${HOMEBREW_BASH}' 2> /dev/null "
+```
+
 ## Run
 
 Execute a single definition.
