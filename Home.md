@@ -5,6 +5,7 @@ Start by reading the [[Core Definition API|core-definition-api]]
 * [[Homebrew API|homebrew-api]] - Shortcuts for `homebrew`
 * [[Appdmg API|appdmg-api]] - Shortcuts for installing Apps in dmg images
 * [[MacOS Defaults API|macos-defaults-api]] - Shortcuts for defining preferences on `MacOS`
+* [[Mac App Store API|mas-api]] - Shortcuts for installing apps from App Store
 
 ## Command-line interface
 
