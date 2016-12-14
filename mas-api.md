@@ -21,7 +21,7 @@ use "mas"
 
 ### `appstore APPNAME APPID`
 
-Installs `APPNAME` if not found using `mas install APPID`. `APPNAME` needs to be available in your *Purchases* of App Store, otherwise `mas` will fail. This means that you need at least once have bought the application from the App Store. Example:
+Installs `APPNAME` if not found using `mas install APPID`. `APPNAME` needs to be available in your *Purchases* of App Store, otherwise `mas` will fail. This means that you need at least once have bought the application from the App Store. `APPID` can be obtained using `mas search APPNAME`. Example of a definition using `mas`:
 
 ```bash
 use 'mas'
