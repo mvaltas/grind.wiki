@@ -133,7 +133,7 @@ This is all you need for creating `SUBCMD`s in general.
 
 These are internal details of `grind` as a general CLI, some global variables and functions available for any `SUBCMD`.
 
-## Global Variables
+### Global Variables
 
 These are defined inside `grind` and will be on any definition namespace, be careful to avoid conflicts and/or overwriting them.
 
