@@ -81,6 +81,20 @@ global/shell:do_run "dscl . -create ${HOME} UserShell ${HOMEBREW_BASH}"
 global/shell: unless "dscl . -read ${HOME} UserShell | grep -q '${HOMEBREW_BASH}' 2> /dev/null "
 ```
 
+### `grind defs link DEF`
+
+This will create a symbolic link from DEF to the machine definitions. Let's say your machine is called 'bigblue' and you want to enable a definition from `singles/thisdefinition`. 
+
+```
+grind defs link singles/thisdefinition
+```
+
+This command will create a link from `singles/thisdefinition` to `machines/bigblue/thisdefinition`, and from now on `thisdefinition`  will run when you run `grind` in your machine.
+
+### `grind defs unlink DEF`
+
+This undoes what `grind defs link` did, it removes the link for `DEF` from your machine definition directory. `defs unlink` will not remove a file or a directory, only symbolic links.
+
 ## Run
 
 Execute a single definition.
