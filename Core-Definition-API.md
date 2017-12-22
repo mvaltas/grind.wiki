@@ -62,6 +62,13 @@ Same as `unless "[[ -L ARG ]]"` where ARG is the argument given to the function.
 do_run "ln -s /this/file /to/symbolic/link"
   unless_link "/to/symbolic/link"
 ```
+### `unless_running`
+Same as `unless "pgrep ARG &> /dev/null` where ARG is the argument given to the function.
+
+```bash
+do_run "service start ssh"
+ unless_running "sshd"
+```
 
 ### `if_`
 `if_` is the opposite of `unless`, it will return true if the command given returns passes.
