@@ -22,7 +22,7 @@ appdmg_custom "https://download.jetbrains.com/idea/ideaIU-${INTELLIJ_VERSION}.dm
 
 Upgrading from `2016.2.4` to `2016.2.5` will result in:
 
-```
+```bash
 do_run: _appdmg_process 'https://download.jetbrains.com/idea/ideaIU-2016.2.5.dmg'
 	unless: intellij_check
 	unless_dir: /Applications/IntelliJ IDEA.app
@@ -31,7 +31,6 @@ do_run: _appdmg_process 'https://download.jetbrains.com/idea/ideaIU-2016.2.5.dmg
 	unless: [[ 2016.2.4 == 2016.2.5 ]]
 [RUN]
 [SKIP]
-
 ```
 
 ## Reusing Definitions
@@ -45,7 +44,7 @@ machines/desktop/mydefinition
 
 The problem with this is that an update on *mydefinition* would require you to copy the new version over. One solution is to use symbolic links (`ln -s`) and host the definition in a directory outside of `grind` main directory recursion. Like:
 
-````bash
+```
 singles/mydefinition
 machines/laptop/mydefinition@ -> ../../singles/mydefinition
 machines/desktop/mydefinition@ -> ../../singles/mydefinition
