@@ -54,7 +54,7 @@ Using symbolic links you can reuse definitions without having to copying them ov
 
 ## Definitions dependencies
 
-Although it is not recommended for one definition depend on another, since complexity can raise quite rapidly. It is possible to "include" a definition into another using `run_def`. Let's say `singles/test` depends on `singles/test2`, so in `singles/test` we write:
+Although it is not recommended for one definition depend on another, since complexity can rise quite rapidly. It is possible to "include" a definition into another using `run_def`. Let's say `singles/test` depends on `singles/test2`, so in `singles/test` we write:
 
 ```bash
 run_def "singles/test2"
