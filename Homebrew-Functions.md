@@ -1,4 +1,4 @@
-The `brew` API is a set of shortcuts for interacting with `homebrew`
+The `brew` functions is a set of shortcuts for interacting with `homebrew`
 
 ## Usage
 
@@ -8,7 +8,7 @@ At your definition file start by requiring `brew` like so:
 use "brew"
 ```
 
-## API
+## Functions
 
 ### `brew_pkg`
 Installs a homebrew package if is not already installed.
