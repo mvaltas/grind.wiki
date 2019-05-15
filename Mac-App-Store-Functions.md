@@ -1,8 +1,8 @@
-The `mas` API is a set of shortcuts for interacting with `mas` (Mac App Store Command-line)
+The `mas` is a set of shortcuts for interacting with `mas` (Mac App Store Command-line)
 
 ## Requirements
 
-This API requires `mas` to be installed. If not found it will warn and ignore calls from definitions. To ensure `mas` is available you can add to your definition, before calling `appstore`, this:
+These functions requires `mas` to be installed. If not found it will warn and ignore calls from definitions. To ensure `mas` is available you can add to your definition, before calling `appstore`, this:
 
 ```
 use 'brew'
@@ -17,7 +17,7 @@ At your definition file start by requiring `mas` like so:
 use "mas"
 ```
 
-## API
+## Functions
 
 ### `appstore APPNAME APPID`
 
