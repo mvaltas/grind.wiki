@@ -8,7 +8,7 @@ At your definition file start by requiring `appdmg` like so:
 use "appdmg"
 ```
 
-## API
+## Functions
 
 ### `appdmg APPNAME DMG_URI` 
 
