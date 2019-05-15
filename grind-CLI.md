@@ -1,11 +1,3 @@
-## Bootstrap
-
-Setup minimal configuration for `grind`. Loads from `GRIND_DEFS_DIR/bootstrap/OSTYPE`, where `OSTYPE` is the type of operational system, example: `macos`
-
-### `grind bootstrap run`
-
-Invoke the bootstrap for `OSTYPE`
-
 ## Conf
 
 Current configuration for `grind`.
