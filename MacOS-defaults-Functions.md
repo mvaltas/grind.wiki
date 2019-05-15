@@ -1,4 +1,4 @@
-The `MacOS defaults` API is a set of shortcuts for interacting with `defaults` in MacOS which
+The `MacOS defaults` is a set of shortcuts for interacting with `defaults` in MacOS which
 sets preferences values.
 
 ## Usage
@@ -9,7 +9,7 @@ At your definition file start by requiring `macos-defaults` like so:
 use "macos-defaults"
 ```
 
-## API
+## Functions
 
 ### `defaults DOMAIN KEY VALUE`
 
