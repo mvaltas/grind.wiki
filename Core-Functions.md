@@ -1,4 +1,4 @@
-The **Core** API defines functions for bare bash and command executions.
+The **Core** defines functions for bare bash and command executions.
 
 ## Run
 
