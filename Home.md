@@ -1,11 +1,11 @@
-Start by reading the [[Core Definition API|core-definition-api]]
+Start by reading the [[Core Definition API|core-definition-functions]]
 
 ## Other API shortcuts
 
-* [[Homebrew API|homebrew-api]] - Shortcuts for `homebrew`
-* [[Appdmg API|appdmg-api]] - Shortcuts for installing Apps in dmg images
-* [[MacOS Defaults API|macos-defaults-api]] - Shortcuts for defining preferences on `MacOS`
-* [[Mac App Store API|Mac-App-Store-API]] - Shortcuts for installing apps from App Store
+* [[Homebrew API|homebrew-functions]] - Shortcuts for `homebrew`
+* [[Appdmg API|appdmg-functions]] - Shortcuts for installing Apps in dmg images
+* [[MacOS Defaults API|macos-defaults-functions]] - Shortcuts for defining preferences on `MacOS`
+* [[Mac App Store API|mac-app-store-functions]] - Shortcuts for installing apps from App Store
 
 ## Command-line interface
 
