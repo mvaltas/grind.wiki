@@ -1,4 +1,4 @@
-Start by reading the [[Core Definition API|core-definition-functions]]
+Start by reading the [[Core Definition API|core-functions]]
 
 ## Other API shortcuts
 
