@@ -1,6 +1,6 @@
 ## Turning on debugging messages
 
-To enable debug messages in `grind` you need to define the `GRIND_DEBUG` variable. This will produce messages with the prefix `debug:` in magenta. Example:
+To enable debug messages in `grind` you need to pass the `--debug` flag or define the `GRIND_DEBUG` environment variable. This will produce messages with the prefix `debug:` in magenta. Example:
 
 ```
 $ GRIND_DEBUG=true grind update run
