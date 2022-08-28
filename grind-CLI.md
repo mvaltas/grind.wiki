@@ -64,7 +64,7 @@ Already up-to-date.
 
 ### `grind defs find TERM`
 
-When the number of definitions grow it starts to get hard to find where a command was defined. `grind defs find` will search for TERM in all definitions listing the occurrences and where they were found. TERM can also be a regular expression for more advanced searching. Example:
+When the number of definitions grows it starts to get hard to find where a command was defined. `grind defs find` will search for TERM in all definitions listing the occurrences and where they were found. TERM can also be a regular expression for more advanced searching. Example:
 
 ```
 $ grind defs find UserShell
@@ -93,7 +93,7 @@ Execute a single definition.
 
 ### `grind run [--dry|-d|--force|-f]  DEF`
 
-Where `DEF` is definition, example `global/utilities`. `--dry|-d` will enable the *dry-run* mode and `--force|-f` will enable the *force* mode.
+Where `DEF` is the definition, for example `global/utilities`. `--dry|-d` will enable the *dry-run* mode and `--force|-f` will enable the *force* mode.
 
 ```
 $ grind run singles/tomcat
@@ -122,3 +122,11 @@ Runs all definitions for the current machine in *force* mode.
 ### `grind update list`
 
 List all definitions for the current machine.
+
+### `grind update check`
+
+This utility runs a regular `grind update run` and uses the collected
+information to check which software is installed in the machine but
+was not listed in the definitions. It is mostly a helper function
+to address cases where we install software but forget to use `grind`
+for it.
