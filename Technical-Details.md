@@ -1,4 +1,4 @@
-`grind` script is a `devcli` CLI (https://github.com/mavcunha/devcli)
+`grind` is a script derived from `devcli` CLI (https://github.com/mavcunha/devcli) but with some changes.
 
 `grind` itself is quite simple it has knowledge on how to load and execute commands, show documentations and some general purpose functions. It is more important to understand some conventions around the subcommands definitions than actually understand the `grind` script itself.
 
@@ -7,55 +7,54 @@
 `grind` uses a model similar to some other tools like `brew`, `vagrant` and etc. 
 
 ```
-grind SUBCMD [ACTION]
+grind SUBCMD [OPTIONS]
 ```
 
-Where `SUBCMD` usually defines a set of actions for a theme, like `defs` which refers to actions that we can perform on definitions, or `update` which controls things related to an update.
+Where a SUBCMD is an action the script will execute and OPTIONS are changes that related to that SUBCMD. As an example, `grind update` refers to run the definitions, while `grind update --dry` will alter the `update` to be in `dry-run` mode.
 
-`ACTION` roughly is something that we want to perform, example: `grind update run`. This means we want to *run the updates*.
+## `SUBCMD` implementation
 
-### Flags
-
-Sometimes we want to alter a way a command will run, this were *flags* appear. Like `grind run -f def/test`, which tells `grind` to run `def/test` using the *force* mode. When and how flags appear in commands usually has the form:
+Each subcommand needs to accept at least two OPTIONS, named `noop` and `-h|--help`. The `noop` is required so `grind` can load the command and not execute its function right away with the goal of just showing the documentation. Here's a template of a basic command:
 
 ```
-grind SUBCMD [FLAGS] [ACTION]
-```
+SUBCOMMAND_DESC="Subcommands one-liner help"
+SUBCOMMAND_HELP=$(cat <<EOH
+Usage ${MAIN_COMMAND} ${SUBCOMMAND}
 
-Although this is sort of common way to implement there's no hard rule here, eventually choosing between a `FLAG` or `ACTION`, or even `ACTION FLAGS` is possible.
+A short description of this SUBCMD
 
-### `SUBCMD` documentation
+EOH
+)
 
-Documentation should be provided whenever is possible to do so. The recommendation is try to "guide" the user while not performing surprising executions. Meaning that `grind run` without a parameter shows the documentation, the same applies for `grind` with no `SUBCMD` and `grind update`. No execution is triggered from interactions before the user is shown some help. Example:
-
-```
-grind - lists available commands, it does trigger run
-grind run - shows what a run needs to execute
-grind update - shows what ACTIONS are available for an update
+case ${1} in
+  noop) ;;
+  -h|--help) _help ;;
+  *)
+    # Your default functionality here
+  ;;
+esac
 ```
 
 ## `SUBCMD` and libraries load and execution
 
-`grind` loads its `SUBCMD`s and libraries from the `grind.d` directory. Libraries differ from `SUBCMD`s by name, libraries have a prefix of `_`, example `_macos-defaults` is a library and `run` is a `SUBCMD`. Both are loaded by `grind` using the `source` function of bash and on demand.
+`grind` loads its `SUBCMD`s and libraries from the `grind.d` directory. Libraries differ from `SUBCMD`s by name, libraries have a prefix of `_`, example `_macos-defaults` is a library and `run` is a `SUBCMD`. Both are loaded by `grind` using the `source` function of zsh and on demand.
 
-When `grind SUBCMD` is run, `grind` will `source grind.d/SUBCMD` this brings every function and variables defined in `SUBCMD` to the current execution namespace.
+When `grind SUBCMD` is run, `grind` will `source grind.d/SUBCMD` this brings every function and variable defined in `SUBCMD` to the current execution namespace.
 
 ### Execution of a `SUBCMD`
 
-The way `source` works in bash it actually trigger the execution of the script loaded. We avoid executing anything by requiring an `ACTION` in the form of a `case` statement in the `SUBCMD` file. This is made obvious by this line in `grind`:
+The way `source` works in zsh actually trigger the execution of the script loaded. This is made obvious by this line in `grind`:
 
 ```bash
-  . "${SUBCOMMANDS_DIR}/${SUBCOMMAND}" ${ACTION}
+  . "${SUBCOMMANDS_DIR}/${SUBCOMMAND}" ${OPTIONS}
 ```
 
-A `SUBCMD` is loaded and given the optional action as a parameter. Inside the `SUBCMD` we handle the `ACTION` with a `case` statement. In fact anything after the `SUBCMD` is passed as an `ACTION`, like: `grind defs show defs/test` will call `defs` and `$1` will be `show` and `$2` will be `defs/test`.
-
-Using a `case` statement with `*` clause will cause the `SUBCMD` to be available for immediate execution. Note in `grind run defs/test` that `defs/test` is not an `ACTION` but a parameter for `run`, in this case `run` has no `ACTION` only parameters. In contrast,  `grind update run` we have `SUBCMD` is `update` and `ACTION` is `run`.
+A `SUBCMD` is loaded and given the optional action as a parameter. Inside the `SUBCMD` we handle the `OPTIONS` with a `case` statement. In fact, anything after the `SUBCMD` is passed as an `OPTION`, like: `grind show defs/test` will call `show` and `$1` will be `defs/test`.
 
 The choices around `ACTIONS` and `SUBCMD` are made to provide what is thought to be "intuitive" or "practical" for a CLI. This structure is flexible but has it's limitations, like a `FLAG` can't be present before a `SUBCMD` doing so will cause `grind` to search for the `FLAG` as it was a `SUBCMD`, example:
 
 ```
-$ GRIND_DEBUG=true grind --force run
+$ GRIND_DEBUG=true grind run --force
 debug: check if grind is on PATH
 debug: user configurations from: /Users/mvaltas/Projects/grind/conf/grind.conf
 debug: got argument '--force'
@@ -68,21 +67,24 @@ The upside is that `FLAGS` are isolated between `grind`, `SUBCMD` and `ACTION` a
 
 ## A short `SUBCMD`
 
-A `SUBCMD` has to provide at least two things, its documentation and some behavior. The convention for the documentation uses two bash variables `SUBCOMMAND_DESC` and `SUBCOMMAND_HELP`. Here's a hello world `SUBCMD`:
+A `SUBCMD` has to provide at least two things, its documentation, and some behavior. The convention for the documentation uses two bash variables `SUBCOMMAND_DESC` and `SUBCOMMAND_HELP`. Here's a hello world `SUBCMD`:
 
 ```bash
 SUBCOMMAND_DESC="Hello World"
 SUBCOMMAND_HELP=$(cat <<EOH
-Usage ${MAIN_COMMAND} ${SUBCOMMAND}
+Usage ${MAIN_COMMAND} ${SUBCOMMAND} NAME
 
-hello NAME     Will say 'Hello, NAME!' if NAME is omitted
-               'Hello World!' will be printed on screen.
+Will say 'Hello, NAME!' if NAME is omitted
+'Hello World!' will be printed on screen.
+
 EOH
 )
 
 case ${1} in
+  noop) ;;
+  -h|--help) _help ;;
   hello)
-    name=${2:-World}
+    name=${1:-World}
     echo "Hello ${name}!"
   ;;
 esac
@@ -97,7 +99,6 @@ Subcommands available ('grind SUBCOMMAND' for usage):
 
   bootstrap:		Bootstrap machine
   conf:			Grind's configuration
-  defs:			Inspect definitions
   greet:		Hello World
   run:			Run an arbitrary definition
   update:		Update machine commands
@@ -107,31 +108,31 @@ And we can invoke as:
 
 ```
 # without a name parameter
-$ grind greet hello
+$ grind greet
 Hello World!
 # with a name parameter
-$ grind greet hello Marco
+$ grind greet Marco
 Hello Marco!
 ```
 
 As you probably guessed `SUBCOMMAND_DESC` is used by `grind` to output a short description of the `SUBCMD` and `SUBCOMMAND_HELP` is a more detailed help, in our example:
 
 ```
-$ grind greet
+$ grind greet -h
 
 Showing 'grind greet' available actions
 
 Usage grind greet
 
-hello NAME     Will say 'Hello, NAME!' if NAME is omitted
-               'Hello World!' will be printed on screen.
+Will say 'Hello, NAME!' if NAME is omitted
+'Hello World!' will be printed on screen.
 ```
 
 This is all you need for creating `SUBCMD`s in general.
 
 ## `grind`s core
 
-These are internal details of `grind` as a general CLI, some global variables and functions available for any `SUBCMD`.
+These are internal details of `grind` as a general CLI, some global variables, and functions available for any `SUBCMD`.
 
 ### Global Variables
 
@@ -139,7 +140,7 @@ These are defined inside `grind` and will be on any definition namespace, be car
 
 #### `${MAIN_COMMAND}`
 
-This is the name of script itself, for `grind` is just "grind", renaming the file will cause this to change and any reference to it too. 
+This is the name of the script itself, for `grind` is just "grind", renaming the file will cause this to change and any reference to it too. 
 
 #### `${ROOT_DIR}`
 
@@ -189,4 +190,4 @@ Will cause `grind` to `source grind.d/_somelibrary`
 
 ### `_environment`
 
-This is a "special" library that `grind` will load by default if the library exists. It aims to provide some more functions and global variables for all execution environment and to avoid defining everything inside the `grind` script itself.
+This is a "special" library that `grind` will load by default if the library exists. It aims to provide some more functions and global variables for all execution environments and to avoid defining everything inside the `grind` script itself.
