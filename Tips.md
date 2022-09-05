@@ -1,7 +1,7 @@
 
 ## Composing checks
 
-Since all calls inside definitions are actually *bash* function calls it is possible to compose checks. Here's an advanced example of using [[Appdmg API|appdmg-api]] to install based not only on the presence or not of the application but also on which version is installed.
+Since all calls inside definitions are actually *bash* function calls it is possible to compose checks. Here's an advanced example of using [[Appdmg API|appdmg-functions]] to install based not only on the presence or not of the application but also on which version is installed.
 
 ```bash
 # IntelliJ installation based on version
