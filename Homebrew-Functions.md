@@ -36,6 +36,6 @@ brew_cask "hipchat"
 This is equivalent of writing:
 
 ```bash
-do_run "brew cask install hipchat"
-  unless "brew cask list --versions hipchat &> /dev/null"
+do_run "brew install --cask hipchat"
+  unless "brew list --cask hipchat &> /dev/null"
 ```
